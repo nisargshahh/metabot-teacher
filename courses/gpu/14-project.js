@@ -1,5 +1,6 @@
 import { h, live, slider, seg, steps, draw, T, node, arrow, wiki, bars, btn, row } from '../../js/kit.js';
 import { code, tabs, pm, guide, best, hip, sq, big, num } from './g.js';
+import * as V from './v.js';
 export default { id: 'project', title: 'Build something real', blurb: 'Free GPUs, one full project, cheat sheets', color: 'blue', lessons: [
 { id: 'setup', title: 'Get a GPU for free', mins: 5, blocks: [
   '<p>You can’t learn this by reading alone. The good news is that you don’t need to buy anything.</p>',
@@ -24,6 +25,7 @@ int main() {
 { id: 'capstone-cpu', title: 'Project 1: heat on a plate', mins: 6, blocks: [
   '<p>Time to build one program from start to finish. We’ll simulate heat spreading over a metal plate, first on the CPU, then better and better on a GPU. It uses a surprising share of what you’ve learned.</p><p>The rule: each step, every cell moves towards the average of its four neighbours.</p><p class="paper">new = old + k × (left + right + up + down − 4 × old)</p>',
   { title: 'Find the safe k', hint: 'Too large and the simulation explodes. Start it and move k.', try(r) { const N = 41; let k = .2, u; const w = draw(r, 150, 'Heat along the middle of the plate'), l = live(r); const reset = () => { u = Array.from({ length: N }, () => Array(N).fill(0)); u[20][20] = 1; for (let y = 18; y < 23; y++) for (let x = 18; x < 23; x++) u[y][x] = 1; }; let n = 0; const show = () => { const a = u[20], m = Math.max(...a.map(Math.abs)); w(`<path d="M10 75H330" class="sl"/><path d="M${a.map((v, i) => `${10 + i * 8} ${75 - Math.max(-68, Math.min(68, v * 60))}`).join('L')}" class="st"/>`); l.innerHTML = `Step ${n}, k = ${k.toFixed(2)}. Largest value: ${m > 1e4 ? m.toExponential(1) : m.toFixed(3)}. ${m > 1.2 ? '<strong>It’s exploding.</strong> k must be at most 0.25.' : 'Stable: heat spreads and fades.'}`; }; const step = c => { while (c--) { const v = u.map(x => x.slice()); for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) v[y][x] = u[y][x] + k * (u[y][x - 1] + u[y][x + 1] + u[y - 1][x] + u[y + 1][x] - 4 * u[y][x]); u = v; n++; } show(); }; slider(r, { label: 'k', min: .05, max: .4, step: .01, value: k, fmt: v => v.toFixed(2), on: v => { k = v; n = 0; reset(); step(30); } }); const q = row(r); btn(q, '10 steps', () => step(10), 'main'); btn(q, 'Restart', () => { n = 0; reset(); show(); }); reset(); step(30); } },
+  V.plate,
   '<h2>Version 0: the honest baseline</h2>' + code(`
 #include <vector>
 #include <utility>

@@ -1,5 +1,6 @@
 import { h, live, slider, seg, steps, draw, T, node, arrow, wiki, bars, btn, row } from '../../js/kit.js';
 import { code, tabs, pm, sq, big, num } from './g.js';
+import * as V from './v.js';
 const OMPI = why => ['Open MPI documentation', 'https://docs.open-mpi.org/en/v5.0.x/', why];
 const LLNL = ['MPI tutorial (Lawrence Livermore)', 'https://hpc-tutorials.llnl.gov/mpi/', 'A thorough free course from a national lab.'];
 const MT = ['MPI Tutorial', 'https://mpitutorial.com/tutorials/', 'Short, friendly lessons with runnable code.'];
@@ -63,6 +64,7 @@ if (worst < 1e-5f) break; // all stop together`),
 { id: 'halo', title: 'Halo exchange: hide the waiting', mins: 6, blocks: [
   '<p>Back to the heat plate. Split it into slabs, one per rank and GPU. Cells at a slab’s edge need neighbours that live on another machine. So each rank keeps a copy of its neighbours’ edge rows: the <strong>halo</strong> (or ghost cells). After every step, the halos must be refreshed.</p>',
   { title: 'Swap the edges', try(r) { const w0 = 24; steps(r, 176, 'Halo exchange', i => [0, 1].map(k => { const X = 14 + k * 172; return T(X + 70, 14, 'Rank ' + k, 'text-anchor="middle" class="b"') + Array.from({ length: 6 }, (_, c) => { const halo = k ? c === 0 : c === 5, edge = k ? c === 1 : c === 4, inner = !halo && !edge; const cls = i === 0 ? (halo ? 'fb' : 'fl') : i === 1 ? (edge ? 'f' : halo ? 'fb' : 'fl') : i === 2 ? (halo || edge ? 'f' : 'fl') : inner ? 'f' : 'fl'; return sq(X + c * w0 - 2, 26, w0 - 3, 96, cls); }).join(''); }).join('') + (i === 2 ? arrow(124, 134, 188, 134, 'on') + arrow(216, 150, 152, 150, 'on') : '') + T(170, 170, ['empty columns are halos', 'edges first', 'copy edges into halos', 'interior at the same time'][i], 'text-anchor="middle" class="sm"'), ['Each slab has its own cells plus one halo column for its neighbour’s data. (A stencil reaching 4 cells out needs 4.)', '<strong>Stage 1:</strong> compute the edge cells first. They’re few, so this is quick.', '<strong>Stage 2:</strong> send the new edges to the neighbours’ halos…', '…and <strong>meanwhile</strong> the GPU computes the large interior, which needs no halo. The communication time disappears behind it.']); } },
+  V.halo3,
   '<p>That’s the trick behind nearly every large simulation. In code, two streams keep the GPU busy while messages travel:</p>' + code(`
 // one time step
 edges<<<be, 256, 0, s_edge>>>(out, in, ...);
@@ -134,6 +136,7 @@ gcc -fopenmp add.c -o add
 OMP_NUM_THREADS=8 ./add`),
   '<p>Shared memory means races are back. A sum needs a <code>reduction</code>, which gives each thread a private copy and merges them at the end. (You know this pattern!)</p>',
   { title: 'Break it, then fix it', hint: 'A simulation of threads adding up 1 to 100. The right answer is 5,050.', try(r) { let m = 'bad'; const D = { bad: '#pragma omp parallel for\nfor (int i = 1; i <= 100; i++)\n  sum += i;', red: '#pragma omp parallel for reduction(+:sum)\nfor (int i = 1; i <= 100; i++)\n  sum += i;', ato: '#pragma omp parallel for\nfor (int i = 1; i <= 100; i++) {\n  #pragma omp atomic\n  sum += i;\n}' }; const p = h('pre', {}, h('code')), l = live(r); r.insertBefore(p, l); const go = () => { p.firstChild.textContent = D[m]; let s = 5050; if (m === 'bad') { s = 0; const th = Array.from({ length: 4 }, (_, t) => ({ i: 1 + t * 25, e: 25 + t * 25, r: null })); while (th.some(t => t.i <= t.e)) { const t = th[Math.random() * 4 | 0]; if (t.i > t.e) continue; if (t.r === null) t.r = s; else { s = t.r + t.i++; t.r = null; } } } l.innerHTML = m === 'bad' ? `This run: <strong>${num(s)}</strong>. Updates were lost. Run it again.` : m === 'red' ? '<strong>5,050</strong>, every time, with hardly any waiting.' : '<strong>5,050</strong>, but all threads queue for every single addition. Often slower than one thread.'; }; seg(r, { label: 'Version', value: m, options: [['bad', 'Naive'], ['red', 'Reduction'], ['ato', 'Atomic']], on: v => { m = v; go(); } }); const q = row(r); btn(q, 'Run', go, 'main'); go(); } },
+  V.fork,
   '<h2>And on the GPU</h2><p>Since version 4.0, the same approach can <strong>offload</strong> loops to a GPU from any vendor:</p>' + code(`
 #pragma omp target teams distribute \\
         parallel for map(to: a[0:n], b[0:n]) \\

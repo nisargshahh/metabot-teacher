@@ -1,5 +1,6 @@
 import { h, live, slider, seg, steps, draw, T, arrow, wiki, bars, btn, row, clamp } from '../../js/kit.js';
 import { code, pm, guide, limits, best, sq, big, num } from './g.js';
+import * as V from './v.js';
 const M = '<div class="tw"><table><tr><th>Chip</th><th>Processors</th><th>Cores</th></tr><tr><td>NVIDIA A100 (2020)</td><td>108</td><td>6,912</td></tr><tr><td>NVIDIA RTX 4090 (2022)</td><td>128</td><td>16,384</td></tr><tr><td>AMD MI300X (2023)</td><td>304</td><td>19,456</td></tr></table></div>';
 export default { id: 'inside', title: 'Inside the GPU', blurb: 'Processors, warps, divergence and occupancy', color: 'red', lessons: [
 { id: 'sms', title: 'The factory floor', mins: 5, blocks: [
@@ -18,6 +19,7 @@ load_my_piece();     // everyone fetches a part
 __syncthreads();     // wait until all are loaded
 use_all_pieces();    // now safe to read them all`),
   { title: 'Slowest wins', hint: 'Eight threads reach a barrier at different times.', try(r) { let t = [2, 2.300, 3, 2.800, 2.400, 1.900, 2.600, 2.900]; const w = draw(r, 160, 'Threads waiting at a barrier'), l = live(r); const go = () => { const m = Math.max(...t), k = 250 / 4; w(t.map((v, i) => T(34, 18 + i * 17, 'T' + i, 'text-anchor="end" class="sm"') + sq(42, 6 + i * 17, v * k, 13, 'f') + sq(42 + v * k, 6 + i * 17, (m - v) * k, 13, 'fl')).join('') + `<path d="M${42 + m * k} 2V144" class="st"/>` + T(Math.min(42 + m * k, 300), 157, 'barrier', 'text-anchor="middle" class="ct"')); const wst = 1 - t.reduce((a, b) => a + b) / (8 * m); l.innerHTML = `All wait for the slowest (${m.toFixed(1)} µs). <strong>${(wst * 100).toFixed(0)}%</strong> of thread time is spent waiting.`; }; const q = row(r); btn(q, 'Random work', () => { t = t.map(() => 1 + Math.random() * 3); go(); }, 'main'); btn(q, 'Balanced work', () => { t = t.map(() => 2.4 + Math.random() * .2); go(); }); go(); } },
+  V.gate,
   '<h2>Two rules</h2><p><strong>1. All or nobody.</strong> If any thread in the block reaches a barrier, all must reach that same one. This is broken:</p>' + code(`
 if (threadIdx.x % 2) {
   a(); __syncthreads();   // barrier A

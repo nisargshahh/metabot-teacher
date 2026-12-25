@@ -1,5 +1,6 @@
 import { h, live, slider, seg, steps, draw, T, arrow, wiki, bars, btn, row } from '../../js/kit.js';
 import { code, pm, guide, best, sq, big, num } from './g.js';
+import * as V from './v.js';
 export default { id: 'patterns', title: 'Patterns I: neighbours and totals', blurb: 'Convolution, stencils, histograms, reductions', color: 'pink', lessons: [
 { id: 'convolution', title: 'Convolution and constant memory', mins: 6, blocks: [
   '<p><strong>Convolution</strong> is blur, generalised. Slide a small window of weights (the <strong>filter</strong>) over the data. Each output is the weighted sum of what’s under the window. Different weights blur, sharpen, find edges, or form the layers of an image-recognition network.</p>',
@@ -30,6 +31,7 @@ cudaMemcpyToSymbol(f, h_f, sizeof(h_f));`) + '<p>All threads of a warp want the 
 { id: 'stencil', title: 'Stencils: simulating the world', mins: 6, blocks: [
   '<p>Weather, heat, sound and fluids are simulated by chopping space into a grid and updating every cell from its neighbours, over and over. That neighbour pattern is a <strong>stencil</strong>. It looks like a convolution, but it’s usually 3D and only reaches along the axes, like a plus sign.</p>',
   { title: 'Watch heat spread', hint: 'A real five-point stencil. Tap the plate to add heat.', try(r) { const N = 22; let g = Array(N * N).fill(0), n = 0, id = 0; const w = draw(r, 300, 'Heat on a plate'), l = live(r); g[8 * N + 6] = g[8 * N + 7] = g[14 * N + 15] = 1; const show = () => { w(`<g class="hp">${g.map((v, i) => `<rect x="${16 + i % N * 14}" y="${Math.floor(i / N) * 13.600}" width="14.300" height="13.900" class="f" opacity="${(.06 + .94 * Math.min(1, Math.sqrt(v))).toFixed(3)}"/>`).join('')}</g>`).querySelector('.hp').addEventListener('click', e => { const i = [...e.currentTarget.children].indexOf(e.target); if (i >= 0) { const x = i % N, y = Math.floor(i / N); if (x > 0 && y > 0 && x < N - 1 && y < N - 1) g[i] = 1; show(); } }); l.textContent = `Step ${n}. Every cell became a mix of itself and its four neighbours, all at once.`; }; const step = () => { const o = g.slice(); for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const i = y * N + x; o[i] = g[i] + .2 * (g[i - 1] + g[i + 1] + g[i - N] + g[i + N] - 4 * g[i]); } g = o; n++; }; const q = row(r); btn(q, 'One step', () => { step(); show(); }, 'main'); btn(q, '20 steps', () => { for (let i = 0; i < 20; i++) step(); show(); }); btn(q, 'Clear', () => { g = Array(N * N).fill(0); g[10 * N + 10] = 1; n = 0; show(); }); show(); } },
+  V.star7,
   code(`
 // 7-point stencil in 3D: one cell of one sweep
 out[IDX(z,y,x)] = c0 * in[IDX(z,y,x)]

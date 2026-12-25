@@ -6,5 +6,7 @@
  {"id":"music","title":"Music theory","hello":"Music theory you can hear.","color":"red","icon":"M9 18V6l11-2v12M9 9.500l11-2M9 18a2.700 2.300 0 1 1-5.400 0 2.700 2.300 0 0 1 5.400 0zM20 16a2.700 2.300 0 1 1-5.400 0 2.700 2.300 0 0 1 5.400 0z",
   "chapters":["1-sound.js","2-rhythm.js","3-scales.js","4-chords.js","5-harmony.js","6-reading.js"]},
  {"id":"gpu","title":"GPU programming","hello":"GPU programming, from first kernel to cluster.","color":"green","icon":"M7 7h10v10H7zM10 10h4v4h-4zM9 7V3.500M12 7V3.500M15 7V3.500M9 20.500V17M12 20.500V17M15 20.500V17M7 9H3.500M7 12H3.500M7 15H3.500M20.500 9H17M20.500 12H17M20.500 15H17",
-  "chapters":["1-why.js","2-first-kernels.js","3-grids.js","4-inside.js","5-memory.js","6-performance.js","7-patterns.js","8-patterns.js","9-applications.js","10-advanced.js","11-hip.js","12-opencl.js","13-mpi-openmp.js","14-project.js"]}
+  "chapters":["1-why.js","2-first-kernels.js","3-grids.js","4-inside.js","5-memory.js","6-performance.js","7-patterns.js","8-patterns.js","9-applications.js","10-advanced.js","11-hip.js","12-opencl.js","13-mpi-openmp.js","14-project.js"]},
+ {"id":"math","title":"Maths for ML","hello":"The maths behind machine learning, in pictures.","color":"gold","icon":"M4 4v16h16M4 15c4 0 4-8 8-8s4 5 8 5M16 4h4v4",
+  "chapters":["1-language.js","2-vectors.js","3-matrices.js","4-eigen.js","5-calculus.js","6-optimise.js","7-probability.js","8-distributions.js","9-estimation.js","10-information.js","11-geometry.js","12-deep.js"]}
 ]

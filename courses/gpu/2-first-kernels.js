@@ -1,5 +1,6 @@
 import { h, live, slider, seg, steps, draw, T, node, arrow, wiki, btn, row } from '../../js/kit.js';
 import { code, tabs, pm, guide, sq, big, num } from './g.js';
+import * as V from './v.js';
 export default { id: 'first', title: 'Your first kernel', blurb: 'Launch a thousand threads, move data, catch errors', color: 'teal', lessons: [
 { id: 'data-parallel', title: 'Think in data parallelism', mins: 4, blocks: [
   '<p>Suppose you turn a colour photo grey. Each grey pixel depends only on the same pixel in the original. No pixel needs to know about another, so you could do all ten million at the same time.</p><p>That’s <strong>data parallelism</strong>: the same operation on many pieces of data independently. The alternative, <strong>task parallelism</strong>, runs <em>different</em> jobs at once, such as decoding video while playing audio. GPUs live off the first kind, because it grows with the size of your data.</p>',
@@ -27,6 +28,7 @@ __global__ void add(const float* a,
 }`),
   '<ul><li><code>__global__</code> marks a function that runs on the GPU and is launched from the CPU.</li><li><code>blockIdx</code>, <code>blockDim</code> and <code>threadIdx</code> are filled in by the hardware. Every thread sees different values, which is how identical code does different work.</li><li><code>if (i &lt; n)</code> protects the end of the array, as you’ll see below.</li></ul>',
   { title: 'Who does what?', hint: 'Threads come in blocks. Tap through the threads to see each one work out its own element.', try(r) { let t = 5, B = 4; const n = 10, w = draw(r, 118, 'Threads mapped to array elements'), l = live(r); const go = () => { const G = Math.ceil(n / B), W = 300 / (G * B); let s = ''; for (let g = 0; g < G; g++) { s += `<rect x="${18 + g * B * W}" y="22" width="${B * W - 4}" height="38" rx="7" class="sl"/>` + T(18 + g * B * W + (B * W - 4) / 2, 15, 'block ' + g, 'text-anchor="middle" class="sm"'); for (let k = 0; k < B; k++) s += sq(21 + (g * B + k) * W, 28, W - 6, 26, g * B + k === t ? 'f' : 'fl', k); } for (let i = 0; i < n; i++) s += sq(21 + i * W, 84, W - 6, 26, i === t ? 'f' : 'fb', i); s += arrow(18 + (t + .5) * W, 58, 18 + (t + .5) * W, t < n ? 82 : 74, 'on'); w(s); const b = Math.floor(t / B), k = t % B; l.innerHTML = `blockIdx.x = ${b}, threadIdx.x = ${k}<br><strong>i = ${b} × ${B} + ${k} = ${t}</strong>${t < n ? '' : `. That’s past the end (n = ${n}), so the <code>if</code> makes this thread do nothing.`}`; }; const s = slider(r, { label: 'Thread', min: 0, max: 11, value: t, on: v => { t = Math.min(v, Math.ceil(n / B) * B - 1); go(); } }); seg(r, { label: 'Block size', value: 4, options: [[2, 'Blocks of 2'], [4, 'Blocks of 4'], [6, 'Blocks of 6']], on: v => { B = v; s.set(t); } }); go(); } },
+  V.grid3,
   '<h2>Launching it</h2><p>The CPU starts the kernel with triple angle brackets: how many blocks, then how many threads in each.</p>' + code(`
 int block = 256;
 int blocks = (n + block - 1) / block; // round up

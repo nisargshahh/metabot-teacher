@@ -1,4 +1,5 @@
 import { h, box, live, bars, seg, slider, draw, T, btn, row, wiki, arx } from '../../js/kit.js';
+import * as V from './v.js';
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const gauss = (n, seed) => { const r = rnd(seed); return Array.from({ length: n }, () => (r() + r() + r() + r() - 2) / 2); };
 const WS = gauss(26, 77), W32 = gauss(32, 41).map(x => x * .6);
@@ -30,6 +31,7 @@ export default { id: 'quantization', title: 'Quantization', blurb: 'Same model, 
     const go = n => { const q = snap(WS, n), L = 2 ** (n - 1) - 1, e = err(WS, q) / m; paint((L < 40 ? Array.from({ length: 2 * L + 1 }, (_, i) => `<path class="sl" d="M${X((i - L) / L * m)} 116v16"/>`).join('') : '<path class="sl" d="M14 124h312"/>') + WS.map((w, i) => `<path class="st" style="stroke-width:1.5;opacity:.5" d="M${X(w)} 34L${X(q[i])} 124"/><circle class="fm" cx="${X(w)}" cy="34" r="4"/><circle class="f" cx="${X(q[i])}" cy="124" r="5"/>`).join('') + T(170, 16, 'original weights', 'text-anchor="middle" class="sm"') + T(170, 152, 'stored weights', 'text-anchor="middle" class="sm"'));
       b([['File size', n / 16, `${Math.round(n / 16 * 100)}%`], ['Avg. error', e * 4, (e * 100).toFixed(1) + '%', true]]); l.textContent = n >= 7 ? 'You can barely see a change, and the file is around half the size of 16-bit.' : n >= 4 ? 'Small errors everywhere, but the overall pattern survives. This is the sweet spot for many models.' : 'Now very different weights share the same value, and real information is lost.'; };
     slider(r, { label: 'Bits per weight', min: 2, max: 8, value: 4, on: go }); go(4); } },
+  V.stairs,
   { who: 'dibot', say: 'All those errors, and the model still works?' },
   "<p>Surprisingly well. Each output adds up thousands of weights, and small random errors tend to cancel out. As a rule of thumb, 8-bit is nearly indistinguishable, good 4-bit loses a little, and below about 3 bits quality usually drops fast.</p>",
   "<p>To turn a stored value back into a usable weight, you keep one extra number called the <strong>scale</strong>:</p><p><code>weight ≈ stored integer × scale</code></p>",

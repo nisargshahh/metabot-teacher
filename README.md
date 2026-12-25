@@ -2,7 +2,7 @@
 
 An offline learning app for your phone. No accounts, no AI calls, no tracking. Plain HTML, CSS and JavaScript with nothing to install or build.
 
-Courses so far: **How LLMs work**, **Quantum computing**, **Music theory** and **GPU programming** (CUDA, HIP, OpenCL, MPI and OpenMP).
+Courses so far: **How LLMs work**, **Quantum computing**, **Music theory**, **GPU programming** (CUDA, HIP, OpenCL, MPI and OpenMP) and **Maths for ML** (from sets and vectors to SVMs and attention).
 
 The GPU course follows the topics of *Programming Massively Parallel Processors*, 4th edition, by Wen-mei Hwu, David Kirk and Izzat El Hajj (Morgan Kaufmann, 2022). The explanations, drawings and code were written for this app, and lessons based on the book cite the matching chapter and pages. The rest cite official documentation.
 
@@ -43,7 +43,7 @@ Only changed files are downloaded, and nothing is replaced unless they all arriv
   quiz: { q: 'Question?', a: ['The right answer goes first', 'Wrong', 'Wrong'], why: 'Explanation.' } }
 ```
 
-Answers are shuffled when shown. `js/kit.js` has the sliders, bars and drawing tools (plus `wiki()` and `arx()` for links), and `js/sound.js` makes notes, chords and drums on the device.
+Answers are shuffled when shown. `js/kit.js` has the sliders, bars and drawing tools (plus `wiki()` and `arx()` for links), and `js/sound.js` makes notes, chords and drums on the device. `js/stage.js` draws moving and 3D pictures: `film()` for an animation with a play button, `space()` for a 3D scene you can turn, and `drag()` for points you can move. `js/tex.js` sets formulas: write m`\frac{a}{b}` inside a sentence, or M`…` for one on its own line. The `v.js` file in a course holds its animated and 3D parts.
 
 ## Credits
 

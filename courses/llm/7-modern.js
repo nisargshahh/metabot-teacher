@@ -1,4 +1,5 @@
 import { h, box, live, bars, seg, slider, draw, T, node, btn, row, wiki, arx } from '../../js/kit.js';
+import * as V from './v.js';
 const EX = { 'def': [0, 5], 'banana': [3, 6], '¿qué?': [2, 7], '3.14': [1, 5], 'because': [4, 6], 'rocket': [3, 1] };
 const THINK = ['17 × 24. Split 24 into 20 and 4.', '17 × 20 = 340.', '17 × 4 = 68.', '340 + 68 = 408.', 'Check: 408 ÷ 24 = 17. Good.'];
 export default { id: 'modern', title: 'Modern superpowers', blurb: 'Cheap fine-tuning, teams of experts, thinking time', color: 'green', lessons: [
@@ -7,6 +8,7 @@ export default { id: 'modern', title: 'Modern superpowers', blurb: 'Cheap fine-t
   { title: 'How small is the note?', hint: 'One big weight table of 4,096 × 4,096 gets two thin ones beside it. Their width is called the rank.', try(r) {
     const n = r.appendChild(h('p', { class: 'big-n' })), paint = draw(r, 160, 'A large frozen square matrix plus two thin trainable matrices'), l = live(r), go = v => { const k = 2 ** v, a = 2 * 4096 * k, w = 4 + v * 3.4; n.textContent = (a / 4096 ** 2 * 100).toFixed(a / 4096 ** 2 < .01 ? 2 : 1) + '% to train'; paint(`<rect class="fl" x="8" y="12" width="128" height="128" rx="8"/>` + T(72, 80, 'frozen', 'text-anchor="middle" class="b"') + T(156, 82, '+', 'text-anchor="middle" class="b"') + `<rect class="f" x="176" y="12" width="${w}" height="128" rx="3"/>` + T(214, 82, '×', 'text-anchor="middle" class="b"') + `<rect class="f" x="230" y="${76 - w / 2}" width="104" height="${w}" rx="3"/>` + T(282, 116, 'trainable', 'text-anchor="middle" class="ct"')); l.textContent = `Rank ${k}: ${a.toLocaleString('en')} trainable numbers next to ${(4096 ** 2).toLocaleString('en')} frozen ones.`; };
     slider(r, { label: 'Rank', min: 0, max: 7, value: 3, fmt: v => 2 ** v, on: go }); go(3); } },
+  V.lowrank,
   "<p>Why does so little work? Learning a new style or task is mostly a <em>small shift</em> in behaviour. The language skills are already there.</p><p>An adapter is often only megabytes in size, so you can keep one base model and swap adapters: pirate, lawyer, poet.</p>",
   { who: 'tagbot', say: 'Can I do this on my own computer?' },
   "<p>Quite possibly. <strong>QLoRA</strong> combines it with the last chapters: keep the frozen model in 4-bit and train the LoRA on top. That can bring fine-tuning a small model within reach of a single gaming graphics card.</p>",
@@ -21,6 +23,7 @@ export default { id: 'modern', title: 'Modern superpowers', blurb: 'Cheap fine-t
   { title: 'Route some tokens', hint: 'Tap a token to see which 2 of the 8 experts get to work.', try(r) {
     const c = box(r, 'chips'), paint = draw(r, 172, 'A router sending a token to two of eight experts'), l = live(r), used = new Set(); const go = k => { [...c.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === k))); EX[k].forEach(e => used.add(e)); const P = i => [5 + i * 42, 100]; paint(EX[k].map(i => { const [x, y] = P(i); return `<path class="arrow on" d="M170 48L${x + 18} ${y - 3}" marker-end="url(#ar)"/>`; }).join('') + node(110, 10, 120, 38, 'Router') + Array.from({ length: 8 }, (_, i) => { const [x, y] = P(i); return node(x, y, 36, 44, i + 1, EX[k].includes(i) ? 'on' : ''); }).join('') + T(170, 164, 'eight experts', 'text-anchor="middle" class="sm"')); l.textContent = `“${k}” uses 2 of 8 experts, so three-quarters of this layer’s expert weights sit idle. You’ve used ${used.size} of 8 so far.`; };
     Object.keys(EX).forEach(k => c.append(h('button', { type: 'button', class: 'chip', onclick: () => go(k) }, k))); go('def'); } },
+  V.experts,
   "<p>The model can be <strong>huge in knowledge but quick to run</strong>. Mixtral 8x7B, for example, has about 47 billion parameters but uses only about 13 billion for each token.</p>",
   { who: 'dibot', say: "So there's a maths expert and a poetry expert?" },
   "<p>It's a nice picture, but usually not that tidy. Experts specialise in patterns the training found useful, which often look more like kinds of words or punctuation than school subjects.</p>",

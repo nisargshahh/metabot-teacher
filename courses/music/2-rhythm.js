@@ -1,6 +1,7 @@
 import { h, box, live, btn, row, seg, slider, draw, T, wiki } from '../../js/kit.js';
 import { drum, later, stop, play } from '../../js/sound.js';
 import { lesson, ABLETON } from './m.js';
+import * as V from './v.js';
 const VAL = [['Whole', 4], ['Half', 2], ['Quarter', 1], ['Eighth', .5], ['Sixteenth', .25]];
 const METER = { '4/4': [[1, 0, 0, 0], 1, 'Four beats: ONE two three four. By far the most common in pop, rock and dance.'], '3/4': [[1, 0, 0], 1, 'Three beats: ONE two three. The waltz.'], '6/8': [[1, 0, 0, .6, 0, 0], .5, 'Six quick pulses in two groups of three: ONE two three FOUR five six. It sways in two big beats.'], '7/8': [[1, 0, .6, 0, .6, 0, 0], .5, 'Seven quick pulses, here grouped 2 + 2 + 3. Lopsided and driving. Common in Balkan music and progressive rock.'] };
 export default { id: 'rhythm', title: 'Rhythm', blurb: 'Beats, bars, grooves and playing off the grid', color: 'red', lessons: [
@@ -46,6 +47,7 @@ export default { id: 'rhythm', title: 'Rhythm', blurb: 'Beats, bars, grooves and
   { say: 'Push the swing to 60% on the Rock pattern. Same notes, different attitude.' },
   "<h2>Polyrhythm</h2><p>Play two different pulses at once and you get a <strong>polyrhythm</strong>. In 3 against 2, one hand plays three even notes while the other plays two. It's a foundation of much West African music, and of the many styles it influenced.</p>",
   { title: 'Three against two', try(r) { const l = live(r), q = row(r); l.textContent = 'Three high notes and two low ones share the same bar. Listen for the combined pattern: together, right-left-right, left…'; const go = (x, y) => { stop(); for (let b = 0; b < 4; b++) { if (x) for (let i = 0; i < 3; i++) drum('CLICK', b * 1.5 + i * .5); if (y) for (let i = 0; i < 2; i++) drum('kick', b * 1.5 + i * .75); } }; btn(q, 'Just 3', () => go(1, 0)); btn(q, 'Just 2', () => go(0, 1)); btn(q, 'Both', () => go(1, 1), 'main'); } },
+  V.wheel,
   { more: ['The clave', '<p>Much Cuban-derived music is organised around the <strong>clave</strong>, a five-stroke pattern over two bars. In the “3–2 son clave”, counting 16 sixteenths, the hits fall on 1, 4, 7, 11 and 13. Other parts line up with it or push against it, and musicians feel it even when nobody plays it.</p>'] } ],
   links: [wiki('Syncopation', 'Types, with notated examples.'), wiki('Swing_(jazz_performance_style)', 'What swing means beyond the ratio.', 'Swing'), ['Make beats, in Learning Music', 'https://learningmusic.ableton.com/make-beats/make-beats.html', 'A bigger drum grid with famous patterns to study.']],
   key: 'Syncopation accents the unexpected spots. Swing makes the first half of each beat longer. Both create groove by playing with your expectations.',

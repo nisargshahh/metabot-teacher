@@ -1,4 +1,5 @@
 import { h, box, live, bars, seg, slider, softmax, draw, T, node, arrow, steps, btn, row, wiki, arx } from '../../js/kit.js';
+import * as V from './v.js';
 export default { id: 'distillation', title: 'Distillation', blurb: 'A big model teaches a small one its instincts', color: 'pink', lessons: [
 { id: 'teacher', title: 'Teacher and student', mins: 3, blocks: [
   "<p>Quantization keeps the same model and stores it more roughly. <strong>Distillation</strong> does something different: it trains a <strong>new, smaller model</strong> to imitate a bigger one.</p><p>The big model is the <strong>teacher</strong>. The small one is the <strong>student</strong>.</p>",
@@ -18,6 +19,7 @@ export default { id: 'distillation', title: 'Distillation', blurb: 'A big model 
   { title: 'Turn up the hints', hint: 'Raise the temperature to bring out the teacher’s quieter opinions.', try(r) {
     r.append(h('p', {}, h('strong', {}, 'Teacher’s view of Dibot'))); const b = bars(r), l = live(r), go = t => { const p = softmax([9, 6, 4.5, -1], t); b(['robot', 'tank', 'lamp', 'banana'].map((w, i) => [w, p[i], null, !i])); l.textContent = t < 1.5 ? 'Nearly all “robot”. The hints are there, but too faint to learn much from.' : t < 5 ? 'Now the student can see the shape: tank-like, slightly lamp-like, not a banana.' : 'Too flat. Even “banana” is starting to look reasonable.'; };
     slider(r, { label: 'Distillation temperature', min: 1, max: 10, step: .5, value: 1, fmt: v => v.toFixed(1), on: go }); go(1); } },
+  V.copycat,
   "<p>It's the same temperature you met in chapter 1. There it made <em>writing</em> more adventurous. Here it makes the <em>lesson</em> more informative.</p>",
   { who: 'dibot', say: "I don't look like a tank." },
   { say: 'You do have treads. And that similarity is exactly what helps a student: one example teaches it about robots, tanks and lamps at once.' },
