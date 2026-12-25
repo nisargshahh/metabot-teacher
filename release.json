@@ -1,0 +1,23 @@
+{
+ "version": "2026.12.25-1551",
+ "files": {
+  "index.html": "9544c69842dd5fecedcb3b6e20874e11b55bd73fb0c6c17c2625d04c663e3970",
+  "app.css": "b37e8b24f2b0bfdb050fb1cf7b1a6caa01358bcbe25be9d6fe2c1390ca869605",
+  "manifest.webmanifest": "105ddc61dba76f70aee6563b7e3b81ff9313dc94347fb8653def0661c0f9e270",
+  "js/app.js": "2abcdc6a5664abf7193a309db6ba41a23b208d4abf06bc8862ead1b5370b1764",
+  "js/cast.js": "3e7c245ae0060ab12b26d618ca9b4f9cdc5efd8a9b5de3300f12cb6af1a66269",
+  "js/kit.js": "c820f1cc32e2cb49b8447d184743aa9d30f28232cd65b0cb1d59ae79b3a47817",
+  "icons/apple-180.png": "a9d28d7198095c20479fe69c60933b25501cf1e4b425a4c4c8163e434c7ec5a2",
+  "icons/icon-192.png": "d38f68c77af0b82a355a9b3438c6d2ff8b507960faa7f603e63aa9c8acfc45cd",
+  "icons/icon-512.png": "726697f45e8eeb1fa5d010228c310af07f4854d5d0ff505e10ed1b163c0f9b49",
+  "icons/maskable-512.png": "731494b14e8121047d5b6e10c766f079270d25edbbdf72ab20d626059fb29f87",
+  "courses/index.json": "5fd7a44fe01c4ca582e257fa27162a7565c6a683ef3072b8f966f4f80ebdb226",
+  "courses/llm/1-next-word.js": "c77c7818ffcc3d2f0ac68a21c0f5806db0cbd617abf181c7a7c58f0660a7d6de",
+  "courses/llm/2-transformer.js": "b56c95de34da67d9c0140f6f7c562f126be17ab876eba6fc1d746837198445b3",
+  "courses/llm/3-training.js": "7b813917f9dca1797f1d9fb60bfb749180ea4943c7ff922e3df6f395f9f93786",
+  "courses/llm/4-running.js": "59c44affd54588842665e44dfcaec99e80eb86cd80990d764ddef38d5d513544",
+  "courses/llm/5-quantization.js": "974907f32b48de51f6530cbab961e4d8d8e39bb37617f15473393d3d8474e6e8",
+  "courses/llm/6-distillation.js": "2d17267fa0603aaf82b22e876205c643a03aaa84a43c28d60cda220aeb7a7d63",
+  "courses/llm/7-modern.js": "7e9450975c0ac7c827d4c2d60c401907a26b47fd56034dc12cd8aa1c62ed5635"
+ }
+}
