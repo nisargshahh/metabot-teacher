@@ -15,6 +15,9 @@ export const softmax = (z, T = 1) => { const m = Math.max(...z), e = z.map(x => 
 export const pct = p => p >= .995 ? '100%' : p > 0 && p < .01 ? '<1%' : Math.round(p * 100) + '%';
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const pick = p => { let r = Math.random(); for (let i = 0; i < p.length; i++) if ((r -= p[i]) <= 0) return i; return p.length - 1; };
+// Shorthand for lesson sources: [title, address, what you'll find there]
+export const wiki = (page, why, name) => [`${name || page.replace(/_/g, ' ')} (Wikipedia)`, 'https://en.wikipedia.org/wiki/' + page, why];
+export const arx = (id, title, why) => [title, 'https://arxiv.org/abs/' + id, why];
 let uid = 0;
 export function slider(root, { label, min, max, step = 1, value, fmt = v => v, on }) {
   const id = 's' + ++uid, o = h('output', { for: id }), i = h('input', { type: 'range', id, min, max, step, value });

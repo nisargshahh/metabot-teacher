@@ -2,6 +2,8 @@
 
 An offline learning app for your phone. No accounts, no AI calls, no tracking. Plain HTML, CSS and JavaScript with nothing to install or build.
 
+Courses so far: **How LLMs work**, **Quantum computing** and **Music theory**. Everything works offline except the source links at the end of each lesson, which open websites.
+
 ## Put it on your phone (once)
 
 The Vercel project is linked to this repository, so every push to `main` goes live by itself.
@@ -15,7 +17,7 @@ Stick to one address: progress and offline storage belong to the address you ins
 
 ## Add chapters later
 
-1. Add a chapter file such as `courses/llm/8-something.js`, and list it in `courses/index.json`. A new subject is a new folder plus a new entry in that file.
+1. Add a chapter file such as `courses/llm/8-something.js`, and list it in `courses/index.json`. A new subject is a new folder plus a new entry in that file, with a `color`, a `hello` line and an `icon` (an SVG path on a 24 by 24 grid).
 2. Run `node tools/release.mjs`. It checks every lesson and updates `release.json`. Phones don't see changes until you do this.
 3. `git add .`, `git commit -m "New chapter"`, `git push`
 4. On the phone: **Settings > Check for new chapters**.
@@ -32,8 +34,13 @@ Only changed files are downloaded, and nothing is replaced unless they all arriv
     { title: 'Hands-on part', hint: 'What to do', try(root) { /* sliders, bars and diagrams from js/kit.js */ } },
     { more: ['Go deeper', '<p>Hidden until tapped.</p>'] },
   ],
+  links: [['Page title', 'https://example.com/', 'Why it’s worth reading']], // required
   key: 'The one-line takeaway.',
   quiz: { q: 'Question?', a: ['The right answer goes first', 'Wrong', 'Wrong'], why: 'Explanation.' } }
 ```
 
-Answers are shuffled when shown.
+Answers are shuffled when shown. `js/kit.js` has the sliders, bars and drawing tools (plus `wiki()` and `arx()` for links), and `js/sound.js` makes notes, chords and drums on the device.
+
+## Credits
+
+The font is IBM Plex, under the SIL Open Font License (`fonts/LICENSE.txt`).

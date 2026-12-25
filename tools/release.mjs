@@ -9,7 +9,7 @@ const files = {};
 const add = p => { files[p] = createHash('sha256').update(readFileSync(join(root, p))).digest('hex'); };
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(`${d}/${e.name}`) : add(`${d}/${e.name}`));
 ['index.html', 'app.css', 'manifest.webmanifest'].forEach(add);
-['js', 'icons', 'courses'].forEach(walk);
+['js', 'icons', 'fonts', 'courses'].forEach(walk);
 // Catch broken chapters before they reach a phone.
 let lessons = 0; const problems = [];
 for (const c of JSON.parse(readFileSync(join(root, 'courses/index.json'), 'utf8')))
@@ -20,6 +20,7 @@ for (const c of JSON.parse(readFileSync(join(root, 'courses/index.json'), 'utf8'
       lessons++;
       if (ids.has(l.id)) problems.push(`${f}: duplicate lesson id ${l.id}`); ids.add(l.id);
       if (!l.key) problems.push(`${f}/${l.id}: no key takeaway`);
+      if (!l.links?.length || l.links.some(k => k.length !== 3 || !k[1].startsWith('https://'))) problems.push(`${f}/${l.id}: needs sources [title, https link, note]`);
       if (!l.quiz || l.quiz.a.length < 3 || !l.quiz.why) problems.push(`${f}/${l.id}: incomplete quiz`);
     }
   }

@@ -1,0 +1,13 @@
+// A tiny exact simulator. A state is a list of 2^n amplitudes [real, imaginary]; qubit 0 is the leftmost digit.
+const s = Math.SQRT1_2, mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+export const G = { H: [[[s, 0], [s, 0]], [[s, 0], [-s, 0]]], X: [[[0, 0], [1, 0]], [[1, 0], [0, 0]]], Z: [[[1, 0], [0, 0]], [[0, 0], [-1, 0]]], S: [[[1, 0], [0, 0]], [[0, 0], [0, 1]]], T: [[[1, 0], [0, 0]], [[0, 0], [s, s]]] };
+export const zero = n => Array.from({ length: 2 ** n }, (_, i) => [+(i === 0), 0]);
+export const gate = (st, n, q, U) => { const b = 1 << (n - 1 - q), o = st.map(x => [...x]); st.forEach((_, i) => { if (!(i & b)) { const a = st[i], c = st[i | b]; o[i] = add(mul(U[0][0], a), mul(U[0][1], c)); o[i | b] = add(mul(U[1][0], a), mul(U[1][1], c)); } }); return o; };
+export const cnot = (st, n, c, t) => st.map((_, i) => st[i & (1 << (n - 1 - c)) ? i ^ (1 << (n - 1 - t)) : i]);
+export const prob = a => a[0] ** 2 + a[1] ** 2;
+export const ket = (i, n) => `|${i.toString(2).padStart(n, '0')}⟩`;
+// One row per outcome: a clock whose hand is the amplitude (length = size, direction = phase), and a probability bar.
+export const clocks = (st, n) => st.map((a, i) => { const y = 26 + i * 48, p = prob(a), L = 19, x2 = 72 + a[0] * L, y2 = y - a[1] * L; return `<text x="8" y="${y + 5}" class="b">${ket(i, n)}</text><circle class="fb" cx="72" cy="${y}" r="21"/><circle class="sl" cx="72" cy="${y}" r="21"/>${p > 1e-6 ? `<path class="st" stroke-linecap="round" d="M72 ${y}L${x2} ${y2}"/><circle class="f" cx="${x2}" cy="${y2}" r="4"/>` : ''}<rect class="fl" x="108" y="${y - 8}" width="170" height="16" rx="5"/><rect class="f" x="108" y="${y - 8}" width="${170 * p}" height="16" rx="5"/><text x="288" y="${y + 5}" class="b">${Math.round(p * 100)}%</text>`; }).join('');
+export const rowsH = n => 2 ** n * 48 + 6;
+// Circuit picture: ops are ['H', qubit] or ['CX', control, target] or ['M', qubit]
+export const wires = (ops, n, names) => { const gap = Math.min(46, 270 / Math.max(ops.length, 1)), Y = q => 26 + q * 46; return Array.from({ length: n }, (_, q) => `<text x="4" y="${Y(q) + 5}" class="b">${names?.[q] ?? 'q' + q}</text><path class="wire" d="M38 ${Y(q)}H336"/>`).join('') + ops.map(([g, a, b], i) => { const x = 62 + i * gap; return g === 'CX' ? `<path class="st" d="M${x} ${Y(a)}V${Y(b)}"/><circle class="f" cx="${x}" cy="${Y(a)}" r="6"/><circle cx="${x}" cy="${Y(b)}" r="12" class="st" style="fill:var(--bg)"/><path class="st" d="M${x - 12} ${Y(b)}h24M${x} ${Y(b) - 12}v24"/>` : `<g class="node on"><rect x="${x - 15}" y="${Y(a) - 15}" width="30" height="30" rx="6"/><text x="${x}" y="${Y(a) + 5}" text-anchor="middle">${g}</text></g>`; }).join(''); };

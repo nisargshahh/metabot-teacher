@@ -1,4 +1,5 @@
 import { h, clamp } from './kit.js';
+import { stop } from './sound.js';
 import { scene, faces, metabotFace } from './cast.js';
 
 const $ = s => document.querySelector(s), view = $('#view'), root = document.documentElement;
@@ -30,23 +31,28 @@ async function load() {
   const ids = courses.flatMap(c => c.chapters.map(ch => c.id + '/' + ch.id)), seen = store.get('seen', null);
   if (!seen) store.set('seen', ids);
 }
-const isNew = (c, ch) => !store.get('seen', []).includes(c.id + '/' + ch.id);
+const known = c => store.get('seen', []).some(s => s.startsWith(c.id + '/')); // has this course ever been opened?
+const isNew = (c, ch) => known(c) && !store.get('seen', []).includes(c.id + '/' + ch.id);
+const meet = c => { if (!known(c)) store.set('seen', [...store.get('seen', []), ...c.chapters.map(ch => c.id + '/' + ch.id)]); };
 const see = (c, ch) => { if (isNew(c, ch)) store.set('seen', [...store.get('seen', []), c.id + '/' + ch.id]); };
 
 // ---------- screens
 function ring(p) { return `<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="${p * 100} 100" ${p ? '' : 'opacity="0"'}/></svg>`; }
 function home() {
-  const xs = all(), next = xs.find(x => !done[x.k]), n = xs.filter(x => done[x.k]).length;
+  const c = courses.find(x => x.id === store.get('course', '')) || courses[0]; meet(c);
+  const xs = all().filter(x => x.c === c), next = xs.find(x => !done[x.k]), n = xs.filter(x => done[x.k]).length;
   const hero = h('header', { class: 'hero', html: scene() });
   hero.append(h('button', { class: 'sun', type: 'button', 'aria-label': 'Switch between light and dark mode', onclick: () => setTheme(isDark() ? 'light' : 'dark') }));
-  const page = h('div', { class: 'page' });
-  page.append(h('div', { class: 'start' },
-    h('h1', {}, next ? (n ? 'Pick up where you left off' : "Hi, I'm Metabot. Let's learn how LLMs work.") : 'You finished every lesson!'),
+  const page = h('div', { class: 'page home' });
+  page.append(h('div', { class: 'courses', role: 'group', 'aria-label': 'Courses' }, courses.map(x => { const t = x.chapters.flatMap(ch => ch.lessons.map(l => key(x, ch, l))), d = t.filter(k => done[k]).length;
+    return h('button', { type: 'button', style: `--c:var(--${x.color})`, 'aria-pressed': String(x === c), onclick: () => { store.set('course', x.id); home(); } }, h('span', { html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.icon}"/></svg>` }), h('strong', {}, x.title), h('small', {}, known(x) ? `${d} of ${t.length}` : 'New')); })));
+  page.append(h('div', { class: 'start', style: `--c:var(--${c.color})` },
+    h('h1', {}, next ? (n ? 'Pick up where you left off' : c.hello) : 'You finished this course!'),
     next ? h('a', { class: 'btn main big', href: '#/l/' + next.k }, h('span', {}, next.l.title), h('small', {}, `${next.ch.title} · ${next.l.mins} min`)) : h('p', {}, 'Keep it fresh in Review, or check for new chapters in Settings.')));
   if (failed.length) page.append(h('p', { class: 'warn' }, `Could not open: ${failed.join(', ')}. Try "Check for new chapters" in Settings.`));
-  courses.forEach(c => {
+  {
     const cn = c.chapters.flatMap(ch => ch.lessons.filter(l => done[key(c, ch, l)])).length, ct = c.chapters.flatMap(ch => ch.lessons).length;
-    page.append(h('div', { class: 'ctitle' }, h('h2', {}, c.title), h('span', {}, `${cn} of ${ct} lessons`)));
+    page.append(h('div', { class: 'ctitle' }, h('h2', {}, 'Chapters'), h('span', {}, `${cn} of ${ct} lessons`)));
     const list = h('ol', { class: 'chapters' });
     c.chapters.forEach((ch, i) => {
       const d = ch.lessons.filter(l => done[key(c, ch, l)]).length, open = next && next.ch === ch;
@@ -57,7 +63,7 @@ function home() {
       list.append(h('li', {}, det));
     });
     page.append(list);
-  });
+  }
   view.replaceChildren(hero, page);
 }
 
@@ -79,7 +85,8 @@ function grade(k, ok) {
 function badge() { const n = due().length, b = $('#due'); b.hidden = !n; b.textContent = n; b.setAttribute('aria-label', `${n} due`); }
 
 function lesson(k) {
-  const xs = all(), i = xs.findIndex(x => x.k === k); if (i < 0) return location.replace('#/');
+  const cid = k.split('/')[0], xs = all().filter(x => x.c.id === cid), i = xs.findIndex(x => x.k === k); if (i < 0) return location.replace('#/');
+  store.set('course', cid); meet(xs[i].c);
   const x = xs[i], { ch, l } = x, next = xs[i + 1], n = ch.lessons.indexOf(l); see(x.c, ch);
   const bar = h('i'), art = h('article', { class: 'lesson', style: `--c:var(--${ch.color})` });
   art.append(h('header', { class: 'top' }, h('a', { href: '#/', class: 'back', 'aria-label': 'Back to chapters', html: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>' }), h('span', {}, `${ch.title} · ${n + 1} of ${ch.lessons.length}`), bar));
@@ -92,6 +99,7 @@ function lesson(k) {
       try { b.try(w); } catch (e) { console.error(e); w.append(h('p', { class: 'warn' }, 'This interactive part failed to load.')); } }
   });
   body.append(h('aside', { class: 'key' }, h('h3', {}, 'Remember this'), h('p', { html: l.key })));
+  if (l.links) body.append(h('section', { class: 'src' }, h('h2', {}, 'Sources and further reading'), h('ul', {}, l.links.map(([t, u, why]) => h('li', {}, h('a', { href: u, target: '_blank', rel: 'noopener' }, t), h('span', {}, why)))), h('p', { class: 'hint' }, 'These open in your browser and need internet.')));
   body.append(h('h2', {}, 'Quick check'), quiz(x, ok => { if (!cards[k]) grade(k, ok); }));
   const last = n === ch.lessons.length - 1;
   body.append(h('button', { type: 'button', class: 'btn main big', onclick: () => {
@@ -104,7 +112,7 @@ function lesson(k) {
 }
 
 function finished(k) {
-  const xs = all(), i = xs.findIndex(x => x.k === k); if (i < 0) return location.replace('#/');
+  const xs = all().filter(x => x.c.id === k.split('/')[0]), i = xs.findIndex(x => x.k === k); if (i < 0) return location.replace('#/');
   const { c, ch } = xs[i], next = xs.slice(i + 1).find(x => !done[x.k]) || xs.find(x => !done[x.k]);
   view.replaceChildren(h('div', { class: 'page finish', style: `--c:var(--${ch.color})` }, h('div', { class: 'party', html: Array.from({ length: 14 }, (_, j) => `<i style="left:${4 + j * 7}%;animation-delay:${j * 37 % 9 / 12}s"></i>`).join('') + metabotFace('happy') }),
     h('h1', {}, `${ch.title}: done`), h('p', {}, 'Here is the whole chapter in your pocket.'),
@@ -129,7 +137,8 @@ function review() {
   };
   step();
   const got = all().filter(x => done[x.k]);
-  if (got.length) page.append(h('h2', {}, 'Pocket notes'), h('ul', { class: 'notes' }, got.map(x => h('li', {}, h('a', { href: '#/l/' + x.k }, x.l.title), h('p', { html: x.l.key })))));
+  if (got.length) page.append(h('h2', {}, 'Pocket notes'));
+  for (const c of courses) { const mine = got.filter(x => x.c === c); if (mine.length) page.append(h('details', { class: 'more', open: c.id === store.get('course', 'llm') }, h('summary', {}, `${c.title} (${mine.length})`), h('ul', { class: 'notes' }, mine.map(x => h('li', {}, h('a', { href: '#/l/' + x.k }, x.l.title), h('p', { html: x.l.key })))))); }
 }
 
 // ---------- getting new chapters
@@ -171,6 +180,7 @@ function settings() {
 }
 
 function route() {
+  stop();
   const p = decodeURIComponent(location.hash.slice(2)), tab = p === 'review' || p === 'settings' ? p : 'learn';
   const deep = p.startsWith('l/'); document.body.classList.toggle('reading', deep);
   document.querySelectorAll('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
