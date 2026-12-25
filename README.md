@@ -22,7 +22,7 @@ Stick to one address: progress and offline storage belong to the address you ins
 ## Add chapters later
 
 1. Add a chapter file such as `courses/llm/8-something.js`, and list it in `courses/index.json`. A new subject is a new folder plus a new entry in that file, with a `color`, a `hello` line and an `icon` (an SVG path on a 24 by 24 grid).
-2. Run `node tools/release.mjs`. It checks every lesson and updates `release.json`. Phones don't see changes until you do this.
+2. Run `node tools/release.mjs`. It checks every lesson, rebuilds `courses/outline.json` (the titles the home screen shows) and updates `release.json`. Phones don't see changes until you do this.
 3. `git add .`, `git commit -m "New chapter"`, `git push`
 4. On the phone: **Settings > Check for new chapters**.
 

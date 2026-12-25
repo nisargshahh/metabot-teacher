@@ -9,12 +9,13 @@ const files = {};
 const add = p => { files[p] = createHash('sha256').update(readFileSync(join(root, p))).digest('hex'); };
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(`${d}/${e.name}`) : add(`${d}/${e.name}`));
 ['index.html', 'app.css', 'manifest.webmanifest'].forEach(add);
-['js', 'icons', 'fonts', 'courses'].forEach(walk);
 // Catch broken chapters before they reach a phone.
-let lessons = 0; const problems = [];
-for (const c of JSON.parse(readFileSync(join(root, 'courses/index.json'), 'utf8')))
+let lessons = 0; const problems = [], outline = [];
+for (const c of JSON.parse(readFileSync(join(root, 'courses/index.json'), 'utf8'))) {
+  const chapters = []; outline.push({ ...c, chapters });
   for (const f of c.chapters) {
     const ch = (await import(pathToFileURL(join(root, 'courses', c.id, f)))).default;
+    chapters.push({ file: f, id: ch.id, title: ch.title, blurb: ch.blurb, color: ch.color, lessons: ch.lessons.map(({ id, title, mins, key }) => ({ id, title, mins, key })) });
     const ids = new Set();
     for (const l of ch.lessons) {
       lessons++;
@@ -24,7 +25,11 @@ for (const c of JSON.parse(readFileSync(join(root, 'courses/index.json'), 'utf8'
       if (!l.quiz || l.quiz.a.length < 3 || !l.quiz.why) problems.push(`${f}/${l.id}: incomplete quiz`);
     }
   }
+}
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+// The home screen reads only this outline. Lessons load when they are opened.
+writeFileSync(join(root, 'courses/outline.json'), JSON.stringify(outline) + '\n');
+['js', 'icons', 'fonts', 'courses'].forEach(walk);
 const now = new Date(), p = n => String(n).padStart(2, '0');
 const version = `${now.getFullYear()}.${p(now.getMonth() + 1)}.${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}`;
 writeFileSync(join(root, 'release.json'), JSON.stringify({ version, files }, null, 1) + '\n');

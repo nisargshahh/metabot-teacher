@@ -1,10 +1,10 @@
 {
- "version": "2026.12.25-1827",
+ "version": "2026.12.25-1924",
  "files": {
-  "index.html": "f5bfa46b6bbae291d947bcca626bda170443fdadd879e113ef0eb0074fa8f526",
+  "index.html": "9cc04db7f09fb2b0e2b50e853efb3b6cbbdc10f6dd607fd6f19b43d649adf965",
   "app.css": "0358fdfc80794c6eb723ced55f120643db2f1c57f43d0ef80de5e278a504b2c0",
   "manifest.webmanifest": "14220cda39eb8590ab247c70254192470ea19e667477b557b8cfbfbcf45b7137",
-  "js/app.js": "7f8ec5ae5158714ba494ff02f27a94ca38e803254437c91e7000dd9dc0cb9b20",
+  "js/app.js": "70a12ec1f5559f2f97e6629465ff886bb33922c27b982b0a2526a0f2a0fc8011",
   "js/cast.js": "0dcfb8ec95fff9794a870e733b70514274c060679711accd1f8a7f78dee254b6",
   "js/kit.js": "816c489da1cb86064970f4a470d48be561065f0eaf486668adc29a323f2d1ff5",
   "js/sound.js": "0745fd8f3121dd13938323a08618da31c0014dc7ff8a641e1d43e5e97f373fa1",
@@ -48,6 +48,7 @@
   "courses/music/5-harmony.js": "93e72d39e898e0beb8ec984b7247ea189cf6525b6c9149646d0a7b880fed0d9a",
   "courses/music/6-reading.js": "e70333a588335469de7cea3cc3a726ecc32778389943eaddece863d2146151c9",
   "courses/music/m.js": "a21745048bcfdcf67e93c2b1f6170b03547c1f7030e7e388d1ba093c3fe89398",
+  "courses/outline.json": "742fb1a2a6dcc918a976cb04c713e33f4bd07aabd69639168b9b862aef22eae1",
   "courses/quantum/1-qubits.js": "f33ec89c70aa7d006e607cfa71878478a46f616e2c035a9d8d6eb323a8fecf57",
   "courses/quantum/2-gates.js": "65b02b12ae9da6e3da5ecb78056cef4d948dfdd76f231cb6bc4475214de1da70",
   "courses/quantum/3-tricks.js": "023848359392aa8530e1e21c92291c3e9a80179bb928513d69d70b822ba15160",
