@@ -2,7 +2,11 @@
 
 An offline learning app for your phone. No accounts, no AI calls, no tracking. Plain HTML, CSS and JavaScript with nothing to install or build.
 
-Courses so far: **How LLMs work**, **Quantum computing** and **Music theory**. Everything works offline except the source links at the end of each lesson, which open websites.
+Courses so far: **How LLMs work**, **Quantum computing**, **Music theory** and **GPU programming** (CUDA, HIP, OpenCL, MPI and OpenMP).
+
+The GPU course follows the topics of *Programming Massively Parallel Processors*, 4th edition, by Wen-mei Hwu, David Kirk and Izzat El Hajj (Morgan Kaufmann, 2022). The explanations, drawings and code were written for this app, and lessons based on the book cite the matching chapter and pages. The rest cite official documentation.
+
+Everything works offline except the source links at the end of each lesson, which open websites.
 
 ## Put it on your phone (once)
 
