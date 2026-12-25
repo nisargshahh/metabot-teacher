@@ -4,22 +4,14 @@ An offline learning app for your phone. No accounts, no AI calls, no tracking. P
 
 ## Put it on your phone (once)
 
-1. On github.com, create a new **public** repository called `metabot-teacher`, without a README.
-2. From inside this folder, push it (replace `YOUR-NAME`):
+The Vercel project is linked to this repository, so every push to `main` goes live by itself.
 
-   ```
-   git init -b main
-   git add .
-   git commit -m "Metabot Teacher"
-   git remote add origin https://github.com/YOUR-NAME/metabot-teacher.git
-   git push -u origin main
-   ```
-
-3. In the repository, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-4. After a minute or two, open `https://YOUR-NAME.github.io/metabot-teacher/` on your phone.
+1. Open the site's `vercel.app` address on your phone.
    - Android (Chrome): menu > **Add to Home screen** > **Install**
    - iPhone (Safari): Share > **Add to Home Screen**
-5. Open it from the home screen once while online. When Settings says "ready offline", you're done.
+2. Open it from the home screen once while online. When Settings says "ready offline", you're done.
+
+Stick to one address: progress and offline storage belong to the address you installed from.
 
 ## Add chapters later
 
