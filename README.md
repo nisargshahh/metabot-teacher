@@ -43,7 +43,7 @@ Only changed files are downloaded, and nothing is replaced unless they all arriv
   quiz: { q: 'Question?', a: ['The right answer goes first', 'Wrong', 'Wrong'], why: 'Explanation.' } }
 ```
 
-Answers are shuffled when shown. `js/kit.js` has the sliders, bars and drawing tools (plus `wiki()` and `arx()` for links), and `js/sound.js` makes notes, chords and drums on the device. `js/stage.js` draws moving and 3D pictures: `film()` for an animation with a play button, `space()` for a 3D scene you can turn, and `drag()` for points you can move. `js/tex.js` sets formulas: write m`\frac{a}{b}` inside a sentence, or M`…` for one on its own line. The `v.js` file in a course holds its animated and 3D parts.
+Answers are shuffled when shown. `js/kit.js` has the sliders, bars and drawing tools (plus `wiki()` and `arx()` for links), and `js/sound.js` makes notes, chords and drums on the device. `js/stage.js` draws moving and 3D pictures: `film()` for an animation with a play button, `space()` for a 3D scene you can turn, and `drag()` for points you can move. `js/tex.js` sets formulas: write `` m`\frac{a}{b}` `` inside a sentence, or `` M`…` `` for one on its own line. The `v.js` file in a course holds its animated and 3D parts.
 
 ## Credits
 
