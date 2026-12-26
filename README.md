@@ -2,9 +2,11 @@
 
 An offline learning app for your phone. No accounts, no AI calls, no tracking. Plain HTML, CSS and JavaScript with nothing to install or build.
 
-Courses so far: **How LLMs work**, **Quantum computing**, **Music theory**, **GPU programming** (CUDA, HIP, OpenCL, MPI and OpenMP) and **Maths for ML** (from sets and vectors to SVMs and attention).
+Courses so far: **How LLMs work**, **Quantum computing**, **Music theory**, **GPU programming** (CUDA, HIP, OpenCL, MPI and OpenMP), **Maths for ML** (from sets and vectors to SVMs and attention) and **CUET PG Social Work** (HUQP21, all nine units, with past questions and a timed mock).
 
 The GPU course follows the topics of *Programming Massively Parallel Processors*, 4th edition, by Wen-mei Hwu, David Kirk and Izzat El Hajj (Morgan Kaufmann, 2022). The explanations, drawings and code were written for this app, and lessons based on the book cite the matching chapter and pages. The rest cite official documentation.
+
+The CUET course follows NTA's 2027 syllabus for HUQP21. Its 380 past questions (2022 to 2026) are reworded, and some wrong options are new. The 2024 answers follow NTA's final key; the other years are worked answers. They live in `courses/cuet/q*.js`, one array per question: number, unit, question, options with the right one first, explanation. This app is not connected with NTA.
 
 Everything works offline except the source links at the end of each lesson, which open websites.
 

@@ -8,5 +8,7 @@
  {"id":"gpu","title":"GPU programming","hello":"GPU programming, from first kernel to cluster.","color":"green","icon":"M7 7h10v10H7zM10 10h4v4h-4zM9 7V3.500M12 7V3.500M15 7V3.500M9 20.500V17M12 20.500V17M15 20.500V17M7 9H3.500M7 12H3.500M7 15H3.500M20.500 9H17M20.500 12H17M20.500 15H17",
   "chapters":["1-why.js","2-first-kernels.js","3-grids.js","4-inside.js","5-memory.js","6-performance.js","7-patterns.js","8-patterns.js","9-applications.js","10-advanced.js","11-hip.js","12-opencl.js","13-mpi-openmp.js","14-project.js"]},
  {"id":"math","title":"Maths for ML","hello":"The maths behind machine learning, in pictures.","color":"gold","icon":"M4 4v16h16M4 15c4 0 4-8 8-8s4 5 8 5M16 4h4v4",
-  "chapters":["1-language.js","2-vectors.js","3-matrices.js","4-eigen.js","5-calculus.js","6-optimise.js","7-probability.js","8-distributions.js","9-estimation.js","10-information.js","11-geometry.js","12-deep.js"]}
+  "chapters":["1-language.js","2-vectors.js","3-matrices.js","4-eigen.js","5-calculus.js","6-optimise.js","7-probability.js","8-distributions.js","9-estimation.js","10-information.js","11-geometry.js","12-deep.js"]},
+ {"id":"cuet","title":"CUET PG Social Work","hello":"CUET PG Social Work: every topic, every past question.","color":"teal","icon":"M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c0-4 2.500-6.500 6.500-6.500s6.500 2.500 6.500 6.500M15.500 4.300a3.500 3.500 0 0 1 0 6.400M18 14c2.300.9 3.500 3 3.500 6",
+  "chapters":["1-start.js","2-social.js","3-economic.js","4-political.js","5-psych.js","6-environment.js","7-legal.js","8-reform.js","9-change.js","10-tech.js","11-now.js","12-practice.js"]}
 ]

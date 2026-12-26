@@ -1,0 +1,8 @@
+// CUET PG 2025 Social Work (HUQP21), reworded. NTA's posted file shows only the first five questions.
+export default { y: 2025, when: '22 March 2025, Shift 2', key: 'worked', q: [
+[1,7,'Which Indian scholar is known for the study of social reform and social work education, and led TISS for many years?',['M. S. Gore','M. N. Srinivas','Andre Beteille','Yogendra Singh'],'Madhav Sadashiv Gore was director of TISS from 1962 to 1982.'],
+[2,4,'A child is called stupid again and again, stops trying and does badly. What is this?',['Self-fulfilling prophecy','Self-actualisation','Social loafing','Catharsis'],'Asked again in 2026 in assertion–reason form.'],
+[3,3,'Which two scheme–ministry pairs are wrong? A: Atmanirbhar Bharat Rojgar Yojana – Labour. B: Mission Antyodaya – Rural Development. C: One Stop Centre – Social Justice. D: Namami Gange – Jal Shakti. E: PM Jan Vikas Karyakram – Home.',['C and E','A and B','B and D','A and D'],'One Stop Centre is under Women and Child Development. PMJVK is under Minority Affairs.'],
+[4,3,'What is gender budgeting?',['Looking at public budgets through a gender lens and allocating funds for equality','A separate budget only for women','Women managing the household money','Equal salaries for men and women'],'India has published a Gender Budget Statement since 2005–06.'],
+[5,7,'Which phrase fits social defence?',['Protecting society from deviance and helping offenders reform','Collective effort to build human resources','Income support in sickness and old age','Defence of the country’s borders'],'It covers crime, juvenile care, drugs, probation and begging. Income support is social security.']
+]};
